@@ -1,1 +1,1541 @@
-<h1>Per Eli ❤️</h1>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Per Eli 🌻</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #080807;
+      color: #fff8e8;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* =====================================================
+       SFONDO ANIMATO
+    ===================================================== */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(245, 183, 51, 0.08), transparent 35%),
+        linear-gradient(
+          180deg,
+          #050505 0%,
+          #111008 22%,
+          #33230a 47%,
+          #765016 70%,
+          #211708 88%,
+          #050505 100%
+        );
+    }
+
+    .background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.12);
+      pointer-events: none;
+    }
+
+    .glow {
+      position: absolute;
+      width: 55vw;
+      height: 55vw;
+      min-width: 400px;
+      min-height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(244, 184, 56, 0.18) 0%,
+        rgba(217, 137, 20, 0.08) 35%,
+        transparent 70%
+      );
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: breathe 8s ease-in-out infinite;
+      filter: blur(8px);
+    }
+
+    @keyframes breathe {
+      0%,100% {
+        opacity: .45;
+        transform: translate(-50%, -50%) scale(.9);
+      }
+      50% {
+        opacity: .85;
+        transform: translate(-50%, -50%) scale(1.08);
+      }
+    }
+
+    /* PARTICELLE DORATE */
+
+    .particle {
+      position: absolute;
+      bottom: -30px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffd76a;
+      box-shadow: 0 0 12px #ffc84d;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: .6;
+      }
+
+      70% {
+        opacity: .35;
+      }
+
+      100% {
+        transform: translateY(-110vh) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    /* GIRASOLI DECORATIVI */
+
+    .sunflower {
+      position: absolute;
+      font-size: clamp(90px, 13vw, 210px);
+      opacity: .08;
+      filter: blur(.5px);
+      user-select: none;
+      pointer-events: none;
+      animation: sway 7s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .sunflower.one {
+      left: -30px;
+      bottom: 3%;
+    }
+
+    .sunflower.two {
+      right: -35px;
+      top: 25%;
+      animation-delay: 2s;
+    }
+
+    .sunflower.three {
+      left: 8%;
+      top: 59%;
+      opacity: .045;
+      animation-delay: 4s;
+    }
+
+    @keyframes sway {
+      0%,100% {
+        transform: rotate(-3deg);
+      }
+      50% {
+        transform: rotate(3deg);
+      }
+    }
+
+    /* =====================================================
+       INTRO
+    ===================================================== */
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      background:
+        radial-gradient(circle at center, #201909 0%, #080807 52%, #020202 100%);
+      transition:
+        opacity 1.8s ease,
+        visibility 1.8s ease;
+    }
+
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-content {
+      max-width: 720px;
+      animation: introAppear 2s ease forwards;
+    }
+
+    @keyframes introAppear {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mini {
+      font-family: Arial, sans-serif;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #dcae4a;
+      margin-bottom: 28px;
+    }
+
+    .name {
+      font-size: clamp(62px, 13vw, 130px);
+      font-weight: normal;
+      line-height: .9;
+      color: #ffefba;
+      text-shadow: 0 0 45px rgba(255, 188, 39, .22);
+      margin-bottom: 12px;
+    }
+
+    .age {
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      letter-spacing: 12px;
+      color: #d7aa43;
+      margin-bottom: 45px;
+    }
+
+    .intro-text {
+      max-width: 500px;
+      margin: auto;
+      font-size: clamp(19px, 3vw, 25px);
+      line-height: 1.7;
+      font-style: italic;
+      color: #eee2c7;
+      margin-bottom: 42px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+
+    .main-button {
+      border: 1px solid rgba(244, 190, 71, .65);
+      background: rgba(135, 92, 17, .12);
+      color: #f8e7bd;
+      padding: 17px 30px;
+      border-radius: 50px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .4s ease;
+      box-shadow: 0 10px 45px rgba(0,0,0,.25);
+    }
+
+    .main-button:hover {
+      background: #c9952e;
+      color: #171005;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(197, 149, 46, .24);
+    }
+
+    /* =====================================================
+       LETTERA
+    ===================================================== */
+
+    #letter {
+      display: none;
+      padding-bottom: 100px;
+    }
+
+    #letter.visible {
+      display: block;
+    }
+
+    .letter-header {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 25px;
+    }
+
+    .tiny-flower {
+      font-size: 44px;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 18px rgba(255,190,40,.25));
+      animation: slowRotate 12s ease-in-out infinite;
+    }
+
+    @keyframes slowRotate {
+      0%,100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .letter-header h2 {
+      font-weight: normal;
+      font-size: clamp(38px, 7vw, 70px);
+      color: #fff1c8;
+      margin-bottom: 28px;
+    }
+
+    .letter-header p {
+      color: #d7bf8c;
+      font-style: italic;
+      font-size: 18px;
+    }
+
+    .scroll-hint {
+      margin-top: 70px;
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 9px;
+      opacity: .55;
+      animation: hint 2s ease-in-out infinite;
+    }
+
+    @keyframes hint {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .letter-container {
+      width: min(850px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .chapter {
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px clamp(15px, 5vw, 70px);
+      opacity: 0;
+      transform: translateY(45px);
+      transition:
+        opacity 1.4s ease,
+        transform 1.4s ease;
+    }
+
+    .chapter.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter p {
+      font-size: clamp(19px, 2.5vw, 24px);
+      line-height: 1.9;
+      margin-bottom: 24px;
+      color: #f4ead5;
+      text-shadow: 0 2px 10px rgba(0,0,0,.25);
+    }
+
+    .chapter .emphasis {
+      font-size: clamp(27px, 4.5vw, 42px);
+      line-height: 1.45;
+      color: #ffe39a;
+      text-align: center;
+      margin: 45px 0;
+    }
+
+    .chapter .small-emphasis {
+      color: #f6ca65;
+      font-weight: bold;
+    }
+
+    .divider {
+      text-align: center;
+      color: #e5b646;
+      font-size: 35px;
+      margin: 20px 0;
+      opacity: .8;
+    }
+
+    /* =====================================================
+       PARTE CENTRALE LUMINOSA
+    ===================================================== */
+
+    .gold-section {
+      position: relative;
+      margin: 80px calc(50% - 50vw);
+      padding: 120px max(25px, calc((100vw - 850px) / 2));
+      background:
+        radial-gradient(circle at 50% 50%,
+        rgba(145, 98, 22, .38),
+        rgba(58, 37, 8, .25) 45%,
+        rgba(0,0,0,.05) 75%);
+    }
+
+    /* =====================================================
+       FINALE
+    ===================================================== */
+
+    .closing {
+      text-align: center;
+      min-height: 100vh;
+      padding: 80px 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 1.5s ease;
+    }
+
+    .closing.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .closing .flower-final {
+      font-size: 80px;
+      margin-bottom: 35px;
+      filter: drop-shadow(0 0 30px rgba(247,184,42,.25));
+    }
+
+    .closing h2 {
+      font-size: clamp(40px, 8vw, 78px);
+      font-weight: normal;
+      color: #ffeab1;
+      margin-bottom: 30px;
+    }
+
+    .closing .final-line {
+      max-width: 700px;
+      font-size: clamp(20px, 3vw, 28px);
+      line-height: 1.7;
+      font-style: italic;
+      color: #eadcbb;
+    }
+
+    .signature {
+      margin-top: 40px;
+      font-size: 24px;
+      color: #d3a640;
+      font-style: italic;
+    }
+
+    /* =====================================================
+       "MA ASPETTA"
+    ===================================================== */
+
+    #after {
+      min-height: 100vh;
+      padding: 100px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(0,0,0,.55);
+      opacity: 0;
+      transition: opacity 1.8s ease;
+    }
+
+    #after.show {
+      opacity: 1;
+    }
+
+    .after-content {
+      max-width: 650px;
+    }
+
+    .after-small {
+      font-family: Arial, sans-serif;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #d2a03b;
+      font-size: 10px;
+      margin-bottom: 35px;
+    }
+
+    #after h2 {
+      font-size: clamp(42px, 8vw, 75px);
+      font-weight: normal;
+      color: #fff0c3;
+      margin-bottom: 25px;
+    }
+
+    #after p {
+      font-size: 21px;
+      color: #d8ccb2;
+      margin-bottom: 45px;
+      font-style: italic;
+    }
+
+    #continueMessage {
+      display: none;
+      margin-top: 35px;
+      color: #f5d37b;
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    #continueMessage.visible {
+      display: block;
+      animation: revealMessage 1s ease;
+    }
+
+    @keyframes revealMessage {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+
+      .chapter {
+        min-height: auto;
+        padding: 100px 8px;
+      }
+
+      .chapter p {
+        font-size: 19px;
+        line-height: 1.85;
+      }
+
+      .gold-section {
+        padding-top: 110px;
+        padding-bottom: 110px;
+      }
+
+      .sunflower.two {
+        right: -70px;
+      }
+
+      .letter-header {
+        min-height: 100svh;
+      }
+
+      .closing {
+        min-height: 100svh;
+      }
+    }
+
+    /* ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body class="locked">
+
+  <!-- SFONDO -->
+  <div class="background" id="background">
+    <div class="glow"></div>
+
+    <div class="sunflower one">🌻</div>
+    <div class="sunflower two">🌻</div>
+    <div class="sunflower three">🌻</div>
+  </div>
+
+
+  <!-- ===================================================
+       APERTURA
+  ==================================================== -->
+
+  <section id="intro">
+
+    <div class="intro-content">
+
+      <div class="mini">Per una persona speciale</div>
+
+      <h1 class="name">Elisa</h1>
+
+      <div class="age">30</div>
+
+      <p class="intro-text">
+        Ci sono alcune cose che forse
+        non ti dico abbastanza.
+      </p>
+
+      <button class="main-button" id="openLetter">
+        Apri la mia lettera
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       LETTERA
+  ==================================================== -->
+
+  <main id="letter">
+
+    <section class="letter-header">
+
+      <div class="tiny-flower">🌻</div>
+
+      <h2>Amó,</h2>
+
+      <p>
+        oggi voglio provare a mettere in parole
+        qualcosa di molto più grande delle parole.
+      </p>
+
+      <div class="scroll-hint">
+        scorri lentamente ↓
+      </div>
+
+    </section>
+
+
+    <div class="letter-container">
+
+
+      <!-- CAPITOLO 1 -->
+
+      <section class="chapter">
+
+        <p>
+          30 anni.
+        </p>
+
+        <p>
+          Fa un po' impressione vederlo scritto così, vero?
+        </p>
+
+        <p>
+          Ho pensato tanto a cosa avrei voluto dirti oggi.
+          E più ci pensavo, più mi rendevo conto che non esiste
+          una frase abbastanza bella, o abbastanza grande,
+          per spiegarti davvero quello che rappresenti per me.
+        </p>
+
+        <p class="emphasis">
+          Perché chiamarti semplicemente
+          “la mia migliore amica”
+          a volte mi sembra quasi riduttivo.
+        </p>
+
+        <p>
+          Sei molto di più.
+        </p>
+
+        <p>
+          Sei una delle persone più importanti della mia vita.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 2 -->
+
+      <section class="chapter">
+
+        <p>
+          Quando sono arrivata in Svezia,
+          tante cose della mia vita stavano iniziando da zero.
+        </p>
+
+        <p>
+          Nuovo Paese.<br>
+          Nuova vita.<br>
+          Primo lavoro.
+        </p>
+
+        <p>
+          E io non potevo sapere che proprio lì,
+          nel posto in cui stavo iniziando una vita nuova,
+          avrei trovato <span class="small-emphasis">te</span>.
+        </p>
+
+        <p>
+          Se qualcuno quel giorno mi avesse detto
+          che una delle persone che avrei incontrato
+          sarebbe diventata una delle persone più importanti
+          della mia vita, probabilmente non ci avrei mai creduto.
+        </p>
+
+        <p class="emphasis">
+          E invece eccoci qui.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 3 -->
+
+      <section class="chapter gold-section">
+
+        <p>
+          Sei diventata una di quelle persone che faccio fatica
+          a definire semplicemente “amica”.
+        </p>
+
+        <p>
+          Sei la mia migliore amica, sì.
+        </p>
+
+        <p>
+          Ma sei anche molto di più.
+        </p>
+
+        <p class="emphasis">
+          Sei la mia persona.
+        </p>
+
+        <p>
+          Sei casa in un posto che,
+          all'inizio, casa mia non era.
+        </p>
+
+        <p>
+          Sei quella a cui voglio raccontare le cose belle,
+          perché diventano ancora più belle quando posso
+          condividerle con te.
+        </p>
+
+        <p>
+          E sei quella da cui posso andare
+          quando le cose belle non lo sono affatto.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 4 -->
+
+      <section class="chapter">
+
+        <p>
+          Sei quella con cui posso ridere fino a stare male
+          per qualcosa che probabilmente nessun altro
+          troverebbe divertente.
+        </p>
+
+        <p>
+          Quella con cui posso parlare di tutto
+          e, allo stesso tempo, assolutamente di niente.
+        </p>
+
+        <p>
+          Quella davanti alla quale posso essere felice,
+          triste, stanca, arrabbiata, confusa,
+          insopportabile...
+        </p>
+
+        <p class="emphasis">
+          semplicemente me.
+        </p>
+
+        <p>
+          E non so se nella vita ci rendiamo sempre conto
+          di quanto sia raro trovare qualcuno con cui
+          possiamo essere completamente noi stessi.
+        </p>
+
+        <p>
+          Io con te posso.
+        </p>
+
+        <p>
+          E questa è una delle cose più preziose che ho.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 5 -->
+
+      <section class="chapter">
+
+        <div class="divider">🌻</div>
+
+        <p>
+          Abbiamo così tanti ricordi che sarebbe impossibile
+          sceglierne soltanto alcuni.
+        </p>
+
+        <p>
+          E forse non voglio nemmeno farlo.
+        </p>
+
+        <p>
+          Perché la cosa più bella non sono soltanto
+          i grandi momenti.
+        </p>
+
+        <p>
+          Sono tutte quelle piccole cose che,
+          sommate insieme, sono diventate
+          <span class="small-emphasis">noi</span>.
+        </p>
+
+        <p>
+          Le risate.<br>
+          Le serate.<br>
+          Le conversazioni infinite.<br>
+          Le cazzate.<br>
+          Le giornate normalissime.
+        </p>
+
+        <p>
+          Le volte in cui bastava guardarci.
+        </p>
+
+        <p>
+          I messaggi.
+          Le confidenze.
+          I momenti in cui una delle due aveva bisogno dell'altra.
+        </p>
+
+        <p>
+          Quelli in cui non avevamo bisogno assolutamente
+          di niente, se non di stare insieme.
+        </p>
+
+        <p>
+          Le cose che possiamo raccontare...
+        </p>
+
+        <p style="font-style:italic;">
+          ...e quelle che forse è meglio che
+          rimangano tra me e te. 😂
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 6 -->
+
+      <section class="chapter">
+
+        <p class="emphasis">
+          Tutto questo è una parte della mia vita
+          che non cambierei con niente.
+        </p>
+
+        <p>
+          A volte penso a quanto sia assurda la vita.
+        </p>
+
+        <p>
+          A tutte le decisioni, coincidenze e piccoli momenti
+          che devono succedere esattamente nel modo giusto
+          per far incontrare due persone.
+        </p>
+
+        <p>
+          Io dovevo arrivare in Svezia.
+        </p>
+
+        <p>
+          Dovevo iniziare proprio quel lavoro.
+        </p>
+
+        <p>
+          Tu dovevi essere lì.
+        </p>
+
+        <p>
+          E le nostre vite dovevano incrociarsi
+          proprio in quel momento.
+        </p>
+
+        <p>
+          E da una cosa apparentemente così normale
+          è nata una delle cose più importanti
+          che questa vita mi abbia regalato.
+        </p>
+
+        <p class="emphasis">
+          La nostra amicizia.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 7 -->
+
+      <section class="chapter gold-section">
+
+        <p>
+          Non so se credo davvero nel destino.
+        </p>
+
+        <p>
+          Ma quando penso a certe persone,
+          penso che forse alcune non arrivano per caso.
+        </p>
+
+        <p class="emphasis">
+          E tu, per me, sei una di quelle.
+        </p>
+
+        <p>
+          Eli, se c'è una cosa che vorrei riuscissi
+          a vedere oggi, è quello che vedo io
+          quando guardo te.
+        </p>
+
+        <p>
+          Perché tu dici che compi 30 anni.
+        </p>
+
+        <p>
+          Io vedo tutto quello che sei stata nei miei.
+        </p>
+
+        <p>
+          Vedo una persona che amo infinitamente.
+        </p>
+
+        <p>
+          Una persona che ha reso più belli
+          alcuni degli anni più importanti della mia vita.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 8 -->
+
+      <section class="chapter">
+
+        <p>
+          Una persona che ormai è intrecciata
+          a così tanti miei ricordi che sarebbe impossibile
+          raccontare la mia vita qui senza parlare anche di te.
+        </p>
+
+        <p class="emphasis">
+          Sei semplicemente parte di me.
+        </p>
+
+        <p>
+          E non esiste davvero una cosa sola che amo di te.
+        </p>
+
+        <p class="emphasis">
+          Amo te.<br>
+          Tutta.
+        </p>
+
+        <p>
+          Amo la persona che sei.
+        </p>
+
+        <p>
+          Il tuo modo di essere.
+          Il tuo cuore.
+          Il modo in cui mi fai ridere.
+          Il modo in cui riesci a capirmi.
+        </p>
+
+        <p>
+          Il modo in cui con te posso abbassare
+          tutte le difese e semplicemente esistere.
+        </p>
+
+        <p>
+          Amo persino tutto ciò che a volte
+          mi fa pensare:
+        </p>
+
+        <p class="emphasis">
+          “Madonna, Elisa.” 😂
+        </p>
+
+        <p>
+          Perché anche quello sei tu.
+        </p>
+
+        <p>
+          E io non cambierei niente.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 9 -->
+
+      <section class="chapter">
+
+        <div class="divider">🌻</div>
+
+        <p>
+          Forse una delle cose più belle del crescere
+          è rendersi conto che la famiglia non è soltanto
+          quella in cui nasciamo.
+        </p>
+
+        <p>
+          A volte, durante il viaggio della vita,
+          incontriamo persone che diventano famiglia
+          semplicemente perché il cuore ha deciso così.
+        </p>
+
+        <p class="emphasis">
+          Tu sei la famiglia che ho trovato
+          lontano da casa.
+        </p>
+
+        <p>
+          E non credo riuscirò mai a spiegarti
+          quanto questo abbia significato per me.
+        </p>
+
+        <p>
+          Soprattutto qui.
+        </p>
+
+        <p>
+          Soprattutto negli anni in cui
+          stavo costruendo una vita nuova.
+        </p>
+
+        <p>
+          Tu eri lì.
+        </p>
+
+        <p>
+          E senza nemmeno rendertene conto,
+          hai reso questa vita un po' più mia.
+        </p>
+
+        <p>
+          Un po' più bella.
+        </p>
+
+        <p class="emphasis">
+          Un po' più casa.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 10 -->
+
+      <section class="chapter gold-section">
+
+        <p>
+          Oggi compi 30 anni.
+        </p>
+
+        <p>
+          E vorrei poterti promettere
+          che i prossimi anni saranno solamente belli.
+        </p>
+
+        <p>
+          Che non ci saranno delusioni,
+          giornate di merda,
+          momenti in cui non saprai cosa fare
+          o periodi in cui tutto sembrerà più difficile.
+        </p>
+
+        <p>
+          Non posso.
+        </p>
+
+        <p>
+          Ma una cosa posso promettertela.
+        </p>
+
+        <p class="emphasis">
+          Non dovrai affrontarli da sola.
+        </p>
+
+        <p>
+          Quando la vita sarà bellissima,
+          sarò lì a festeggiare con te.
+        </p>
+
+        <p>
+          Quando farà schifo,
+          sarò lì anche allora.
+        </p>
+
+        <p>
+          Quando avrai bisogno di parlare,
+          ti ascolterò.
+        </p>
+
+        <p>
+          Quando non vorrai parlare,
+          potremo semplicemente stare zitte.
+        </p>
+
+        <p>
+          Quando avrai bisogno di qualcuno che ti dica
+          la verità, te la dirò.
+        </p>
+
+        <p>
+          E quando avrai bisogno di qualcuno
+          che sostenga una tua decisione
+          palesemente discutibile...
+        </p>
+
+        <p class="emphasis">
+          beh.<br><br>
+          Farò del mio meglio. 😂
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 11 -->
+
+      <section class="chapter">
+
+        <p>
+          E un giorno saremo due vecchiette.
+        </p>
+
+        <p>
+          Probabilmente ancora convinte di essere
+          molto più giovani di quanto siamo realmente.
+        </p>
+
+        <p>
+          E spero che avremo ancora questa cosa nostra.
+        </p>
+
+        <p>
+          Spero che continueremo a ridere
+          delle stesse cazzate.
+        </p>
+
+        <p>
+          Spero che continueremo a iniziare una frase
+          e sapere già come la finirà l'altra.
+        </p>
+
+        <p>
+          Spero che avremo ancora storie imbarazzanti,
+          segreti che ci porteremo nella tomba
+          e mille motivi per ridere.
+        </p>
+
+        <p>
+          Ma soprattutto spero che,
+          quando guarderemo indietro a tutto questo,
+          potremo dirci:
+        </p>
+
+        <p class="emphasis">
+          “Quanto siamo state fortunate a trovarci.”
+        </p>
+
+        <p>
+          Perché io lo penso già adesso.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 12 -->
+
+      <section class="chapter">
+
+        <p>
+          Tra tutte le cose che la mia nuova vita
+          in Svezia avrebbe potuto portarmi...
+        </p>
+
+        <p class="emphasis">
+          mi ha portato te.
+        </p>
+
+        <p>
+          E questo rimarrà per sempre
+          uno dei regali più belli che abbia mai ricevuto.
+        </p>
+
+        <div class="divider">🌻</div>
+
+        <p>
+          Buon trentesimo compleanno, Amó.
+        </p>
+
+        <p>
+          Spero che tu sappia quanto sei amata.
+        </p>
+
+        <p>
+          Quanto sei speciale.
+        </p>
+
+        <p>
+          Quanto sei importante.
+        </p>
+
+        <p>
+          E soprattutto...
+        </p>
+
+        <p class="emphasis">
+          quanto sei importante per me.
+        </p>
+
+      </section>
+
+
+      <!-- CAPITOLO 13 -->
+
+      <section class="chapter gold-section">
+
+        <p>
+          Grazie per essere stata al mio fianco
+          in questi anni.
+        </p>
+
+        <p>
+          Grazie per tutte le volte
+          che hai reso migliore una brutta giornata
+          senza nemmeno saperlo.
+        </p>
+
+        <p>
+          Grazie per tutte le risate.
+        </p>
+
+        <p>
+          Per tutto quello che abbiamo vissuto.
+        </p>
+
+        <p>
+          Per tutto quello che siamo diventate.
+        </p>
+
+        <p>
+          E per tutto quello
+          che ancora ci aspetta.
+        </p>
+
+        <p>
+          Se potessi tornare indietro
+          e scegliere di nuovo le persone
+          da portare con me in questa vita...
+        </p>
+
+        <p class="emphasis">
+          sceglierei ancora te.
+        </p>
+
+        <p>
+          Ogni volta.
+        </p>
+
+        <p>
+          In ogni versione della mia vita.
+        </p>
+
+        <p>
+          In ogni Paese.
+        </p>
+
+        <p>
+          In ogni universo.
+        </p>
+
+        <p class="emphasis">
+          Ti sceglierei sempre.
+        </p>
+
+      </section>
+
+
+    </div>
+
+
+    <!-- FINALE DELLA LETTERA -->
+
+    <section class="closing" id="closing">
+
+      <div class="flower-final">🌻</div>
+
+      <h2>Buon compleanno, Amó.</h2>
+
+      <p class="final-line">
+        Alla mia migliore amica.<br>
+        Alla mia famiglia.<br>
+        Alla mia persona.
+      </p>
+
+      <p
+        class="final-line"
+        style="margin-top:45px;"
+      >
+        Ti amo più di quanto queste parole
+        riusciranno mai davvero a spiegare.
+      </p>
+
+      <div class="signature">
+        Cristiana ❤️
+      </div>
+
+    </section>
+
+
+    <!-- MISTERO -->
+
+    <section id="after">
+
+      <div class="after-content">
+
+        <div class="after-small">
+          fine della lettera
+        </div>
+
+        <h2>Ma aspetta...</h2>
+
+        <p>
+          Pensavi davvero che avessi finito?
+        </p>
+
+        <button
+          class="main-button"
+          id="continueButton"
+          type="button"
+        >
+          Continua
+        </button>
+
+        <div id="continueMessage">
+          🌻<br><br>
+          Questa parte non è ancora finita.<br>
+          C'è ancora qualcosa che ti aspetta.
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ===================================================
+       JAVASCRIPT
+  ==================================================== -->
+
+  <script>
+
+    /* ==============================================
+       CREA PARTICELLE DORATE
+    ============================================== */
+
+    const background = document.getElementById("background");
+
+    for (let i = 0; i < 32; i++) {
+
+      const particle = document.createElement("div");
+
+      particle.className = "particle";
+
+      particle.style.left =
+        Math.random() * 100 + "%";
+
+      particle.style.animationDuration =
+        (9 + Math.random() * 14) + "s";
+
+      particle.style.animationDelay =
+        (Math.random() * 12) + "s";
+
+      const size = 2 + Math.random() * 4;
+
+      particle.style.width = size + "px";
+      particle.style.height = size + "px";
+
+      background.appendChild(particle);
+    }
+
+
+    /* ==============================================
+       APRE LA LETTERA
+    ============================================== */
+
+    const intro =
+      document.getElementById("intro");
+
+    const letter =
+      document.getElementById("letter");
+
+    const openButton =
+      document.getElementById("openLetter");
+
+
+    openButton.addEventListener("click", function() {
+
+      intro.classList.add("hide");
+
+      letter.classList.add("visible");
+
+      document.body.classList.remove("locked");
+
+      setTimeout(function() {
+
+        intro.style.display = "none";
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      }, 1800);
+
+    });
+
+
+    /* ==============================================
+       ANIMAZIONI SCROLL
+    ============================================== */
+
+    const animatedElements =
+      document.querySelectorAll(
+        ".chapter, .closing, #after"
+      );
+
+
+    const observer =
+      new IntersectionObserver(
+        function(entries) {
+
+          entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("show");
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.16
+        }
+      );
+
+
+    animatedElements.forEach(function(element) {
+
+      observer.observe(element);
+
+    });
+
+
+    /* ==============================================
+       CAMBIO COLORE DELLO SFONDO DURANTE LO SCROLL
+    ============================================== */
+
+    window.addEventListener(
+      "scroll",
+      function() {
+
+        if (!letter.classList.contains("visible")) {
+          return;
+        }
+
+        const maxScroll =
+          document.documentElement.scrollHeight -
+          window.innerHeight;
+
+        const progress =
+          maxScroll > 0
+          ? window.scrollY / maxScroll
+          : 0;
+
+        const glow =
+          document.querySelector(".glow");
+
+
+        if (progress < 0.25) {
+
+          glow.style.opacity = ".55";
+
+        }
+        else if (progress < 0.55) {
+
+          glow.style.opacity = ".9";
+
+        }
+        else if (progress < 0.8) {
+
+          glow.style.opacity = ".65";
+
+        }
+        else {
+
+          glow.style.opacity = ".35";
+
+        }
+
+      },
+      { passive: true }
+    );
+
+
+    /* ==============================================
+       PULSANTE CONTINUA
+       
+       Per ora NON rivela nulla.
+       Qui collegheremo successivamente il gioco.
+    ============================================== */
+
+    const continueButton =
+      document.getElementById("continueButton");
+
+    const continueMessage =
+      document.getElementById("continueMessage");
+
+
+    continueButton.addEventListener(
+      "click",
+      function() {
+
+        continueButton.style.display = "none";
+
+        continueMessage.classList.add("visible");
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
